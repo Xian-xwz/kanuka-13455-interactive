@@ -1,0 +1,91 @@
+{
+  "view_id": "foundation-plan",
+  "label": {
+    "en": "Foundation plan",
+    "zh": "基础平面"
+  },
+  "groups": [
+    {
+      "id": "layers",
+      "label": {
+        "en": "Layers",
+        "zh": "图层"
+      },
+      "options": [
+        {
+          "id": "bearers",
+          "label": {
+            "en": "Bearers",
+            "zh": "托梁"
+          },
+          "default_selected": false
+        },
+        {
+          "id": "pile-centres",
+          "label": {
+            "en": "Pile centres",
+            "zh": "桩中心点"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "piles",
+          "label": {
+            "en": "Piles",
+            "zh": "桩"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "concrete-footings",
+          "label": {
+            "en": "Concrete footings",
+            "zh": "混凝土基础"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "site",
+          "label": {
+            "en": "Site",
+            "zh": "场地"
+          },
+          "default_selected": false
+        }
+      ]
+    },
+    {
+      "id": "annotations",
+      "label": {
+        "en": "Annotations",
+        "zh": "标注"
+      },
+      "options": [
+        {
+          "id": "dimension_chain",
+          "label": {
+            "en": "Pile set-out dimensions",
+            "zh": "桩位定位尺寸"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "member_label",
+          "label": {
+            "en": "Foundation callouts",
+            "zh": "基础构件引注"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "note",
+          "label": {
+            "en": "Foundation notes",
+            "zh": "基础说明"
+          },
+          "default_selected": true
+        }
+      ]
+    }
+  ]
+}

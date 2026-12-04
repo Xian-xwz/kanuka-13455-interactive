@@ -1,0 +1,440 @@
+.cad-open,
+.cad-standard {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #486b63;
+  border-radius: 5px;
+  padding: 0.5em 0.75em;
+}
+.cad-open {
+  color: white;
+  margin: 0.4rem 0;
+  background: #9b6b55;
+  border-color: #9b6b55;
+}
+
+.cad-export {
+  --ink: #243f39;
+  --muted: #6f7d73;
+  --rule: #dcdfd2;
+  --paper: #faf8f0;
+  --field: #f1efe5;
+  --green: #305e54;
+  --green-hi: #264c44;
+  --brick: #9b6b55;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #b9c2b5;
+  border-radius: 8px;
+  padding: 0;
+  width: min(1120px, 96vw);
+  max-width: none;
+  height: min(760px, 92dvh);
+  max-height: 92dvh;
+  overflow: hidden;
+  box-shadow: 0 18px 50px #0e1a1640;
+}
+.cad-export[open] {
+  display: flex;
+  flex-direction: column;
+}
+.cad-export::backdrop {
+  background: #15231fcc;
+}
+.cad-export button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+.cad-export :focus-visible {
+  outline: 2px solid #3f766b;
+  outline-offset: 2px;
+}
+
+.cad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 18px;
+  border-bottom: 1px solid var(--rule);
+  flex: none;
+}
+.cad-head > div {
+  min-width: 0;
+}
+.cad-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.cad-file {
+  margin: 2px 0 0;
+  font:
+    11px/1.4 Consolas,
+    'SFMono-Regular',
+    monospace;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cad-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+}
+.cad-close:hover {
+  background: var(--field);
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.cad-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+.cad-preview {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  background: #212830;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.cad-preview svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 25;
+}
+.cad-preview svg text {
+  font-family: Arial, sans-serif;
+}
+.cad-preview svg text.note {
+  font-family: 'Arial Narrow', Arial, sans-serif;
+}
+.cad-tag {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #8e9aa0;
+  pointer-events: none;
+}
+.cad-empty {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8e9aa0;
+  font-size: 13px;
+  pointer-events: none;
+}
+.cad-empty[hidden] {
+  display: none;
+}
+
+.cad-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  border-left: 1px solid var(--rule);
+}
+.cad-panel fieldset {
+  border: 0;
+  margin: 0;
+  padding: 12px 16px 14px;
+  min-width: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.cad-panel legend {
+  float: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.cad-panel legend + * {
+  clear: both;
+}
+
+.cad-seg {
+  clear: both;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #b9c2b5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--field);
+}
+.cad-seg label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 46px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.cad-seg label + label {
+  border-left: 1px solid #b9c2b5;
+}
+.cad-seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.cad-seg b {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.cad-seg small {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.cad-seg label:hover {
+  background: #e7e9dc;
+}
+.cad-seg label:has(input:checked) {
+  background: var(--green);
+  color: #fff;
+}
+.cad-seg label:has(input:checked) small {
+  color: #d3e2dc;
+}
+.cad-seg label:has(input:focus-visible) {
+  outline: 2px solid #3f766b;
+  outline-offset: -4px;
+}
+
+.cad-tally {
+  margin-left: auto;
+  font:
+    500 11px Consolas,
+    'SFMono-Regular',
+    monospace;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.cad-all {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 2px 0 2px 10px;
+  border-left: 1px solid var(--rule);
+}
+.cad-all input {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--green);
+}
+
+.cad-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 8px;
+  margin: 0 -8px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cad-item:hover {
+  background: var(--field);
+}
+.cad-item input {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--green);
+  cursor: inherit;
+}
+.cad-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cad-count {
+  font:
+    12px Consolas,
+    'SFMono-Regular',
+    monospace;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.cad-item:has(input:checked) .cad-count {
+  color: var(--ink);
+}
+.cad-item:has(input:disabled) {
+  cursor: not-allowed;
+  color: #9aa39a;
+}
+.cad-item:has(input:disabled):hover {
+  background: none;
+}
+.cad-item:has(input:disabled) .cad-count {
+  font-size: 10.5px;
+  font-family: inherit;
+  padding: 1px 6px;
+  border: 1px dashed #c6ccc0;
+  border-radius: 3px;
+  color: #9aa39a;
+}
+
+.cad-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 14px;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  position: sticky;
+  bottom: 0;
+}
+.cad-actions output {
+  font-size: 12px;
+  min-height: 1.4em;
+  color: var(--muted);
+}
+.cad-actions output[data-tone='warn'] {
+  color: var(--brick);
+}
+.cad-actions output[data-tone='error'] {
+  color: #a5412c;
+  font-weight: 600;
+}
+.cad-actions output[data-tone='ok'] {
+  color: var(--green);
+}
+.cad-buttons {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+}
+#cad-reset,
+#cad-save {
+  min-height: 40px;
+  border-radius: 5px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+#cad-reset {
+  background: transparent;
+  border: 1px solid #b9c2b5;
+  color: var(--ink);
+}
+#cad-reset:hover {
+  background: var(--field);
+  border-color: #8fa096;
+}
+#cad-save {
+  background: var(--green);
+  border: 1px solid var(--green);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+#cad-save:hover:not(:disabled) {
+  background: var(--green-hi);
+}
+#cad-save:disabled {
+  background: #d9ddd2;
+  border-color: #d9ddd2;
+  color: #8b958c;
+  cursor: not-allowed;
+}
+
+@media (min-width: 641px) and (min-height: 380px) {
+  .cad-panel {
+    overflow: hidden;
+  }
+  #cad-options {
+    min-height: 0;
+    overflow: auto;
+  }
+  .cad-actions {
+    position: static;
+    flex: none;
+  }
+}
+@media (max-width: 860px) {
+  .cad-main {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+@media (max-width: 640px) {
+  .cad-export {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+    margin: 0;
+  }
+  .cad-head {
+    padding: 6px 6px 6px 14px;
+  }
+  .cad-close {
+    width: 44px;
+    height: 44px;
+  }
+  .cad-main {
+    display: block;
+    overflow: auto;
+  }
+  .cad-preview {
+    height: 36dvh;
+    min-height: 200px;
+    padding: 8px;
+  }
+  .cad-panel {
+    overflow: visible;
+    border-left: 0;
+    min-height: calc(64dvh - 56px);
+  }
+  .cad-item {
+    min-height: 44px;
+  }
+  .cad-seg label {
+    min-height: 48px;
+  }
+  .cad-all {
+    min-height: 36px;
+  }
+  #cad-reset,
+  #cad-save {
+    min-height: 44px;
+  }
+}

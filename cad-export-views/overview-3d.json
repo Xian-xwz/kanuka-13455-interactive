@@ -1,0 +1,107 @@
+{
+  "view_id": "overview-3d",
+  "label": {
+    "en": "Overview 3D",
+    "zh": "整体三维"
+  },
+  "groups": [
+    {
+      "id": "layers",
+      "label": {
+        "en": "Layers",
+        "zh": "图层"
+      },
+      "options": [
+        {
+          "id": "roof",
+          "label": {
+            "en": "Roof",
+            "zh": "屋面"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "walls",
+          "label": {
+            "en": "Walls",
+            "zh": "墙体"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "floors-and-decks",
+          "label": {
+            "en": "Floors & decks",
+            "zh": "楼板与露台"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "decking-boards",
+          "label": {
+            "en": "Decking boards",
+            "zh": "露台面板"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "porch-columns",
+          "label": {
+            "en": "Porch columns",
+            "zh": "门廊立柱"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "deck-joists",
+          "label": {
+            "en": "Deck joists",
+            "zh": "露台搁栅"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "bearers",
+          "label": {
+            "en": "Bearers",
+            "zh": "托梁"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "piles-and-footings",
+          "label": {
+            "en": "Piles & footings",
+            "zh": "桩与基础"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "site",
+          "label": {
+            "en": "Site",
+            "zh": "场地"
+          },
+          "default_selected": true
+        }
+      ]
+    },
+    {
+      "id": "annotations",
+      "label": {
+        "en": "Annotations",
+        "zh": "标注"
+      },
+      "options": [
+        {
+          "id": "note",
+          "label": {
+            "en": "Overview notes",
+            "zh": "总览说明"
+          },
+          "default_selected": true
+        }
+      ]
+    }
+  ]
+}

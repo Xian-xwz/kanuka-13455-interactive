@@ -1,0 +1,107 @@
+{
+  "view_id": "deck-framing-plan",
+  "label": {
+    "en": "Deck framing plan",
+    "zh": "露台搁栅平面"
+  },
+  "groups": [
+    {
+      "id": "layers",
+      "label": {
+        "en": "Layers",
+        "zh": "图层"
+      },
+      "options": [
+        {
+          "id": "decking-boards",
+          "label": {
+            "en": "Decking boards",
+            "zh": "露台面板"
+          },
+          "default_selected": false
+        },
+        {
+          "id": "deck-joists",
+          "label": {
+            "en": "Deck joists",
+            "zh": "露台搁栅"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "joist-blocking",
+          "label": {
+            "en": "Joist blocking",
+            "zh": "搁栅挡块"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "bearers",
+          "label": {
+            "en": "Bearers",
+            "zh": "托梁"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "porch-columns",
+          "label": {
+            "en": "Porch columns",
+            "zh": "门廊立柱"
+          },
+          "default_selected": false
+        },
+        {
+          "id": "rest-of-house",
+          "label": {
+            "en": "Rest of house",
+            "zh": "其余房屋"
+          },
+          "default_selected": false
+        }
+      ]
+    },
+    {
+      "id": "annotations",
+      "label": {
+        "en": "Annotations",
+        "zh": "标注"
+      },
+      "options": [
+        {
+          "id": "dimension_chain",
+          "label": {
+            "en": "Deck framing dimensions",
+            "zh": "露台底架布置尺寸"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "member_label",
+          "label": {
+            "en": "Framing callouts",
+            "zh": "托梁、搁栅等构件引注"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "note",
+          "label": {
+            "en": "Framing notes",
+            "zh": "底架构造说明"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "section_mark",
+          "label": {
+            "en": "Section marks",
+            "zh": "剖切符号"
+          },
+          "default_selected": false
+        }
+      ]
+    }
+  ]
+}

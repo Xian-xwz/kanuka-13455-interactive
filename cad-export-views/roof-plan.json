@@ -1,0 +1,75 @@
+{
+  "view_id": "roof-plan",
+  "label": {
+    "en": "Roof plan",
+    "zh": "屋面平面"
+  },
+  "groups": [
+    {
+      "id": "layers",
+      "label": {
+        "en": "Layers",
+        "zh": "图层"
+      },
+      "options": [
+        {
+          "id": "roof",
+          "label": {
+            "en": "Roof",
+            "zh": "屋面"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "roof-trusses",
+          "label": {
+            "en": "Roof trusses",
+            "zh": "屋架"
+          },
+          "default_selected": false
+        },
+        {
+          "id": "walls",
+          "label": {
+            "en": "Walls",
+            "zh": "墙体"
+          },
+          "default_selected": false
+        },
+        {
+          "id": "site",
+          "label": {
+            "en": "Site",
+            "zh": "场地"
+          },
+          "default_selected": false
+        }
+      ]
+    },
+    {
+      "id": "annotations",
+      "label": {
+        "en": "Annotations",
+        "zh": "标注"
+      },
+      "options": [
+        {
+          "id": "dimension_chain",
+          "label": {
+            "en": "Roof set-out dimensions",
+            "zh": "屋面定位尺寸"
+          },
+          "default_selected": true
+        },
+        {
+          "id": "note",
+          "label": {
+            "en": "Roof notes",
+            "zh": "屋面说明"
+          },
+          "default_selected": false
+        }
+      ]
+    }
+  ]
+}
